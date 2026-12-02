@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ce que démontrent les conditions de KKT · Parcours ES 2026</title>
+<meta name="description" content="Le cours affirme deux choses sans les démontrer. En exploitation, le prix est le coût de la dernière centrale appelée. En planification, la rente d'une centrale paie exactement son investissement. Les conditions d'optimalité de Karush, Kuhn et Tucker (KKT) les démontrent en quelques lignes, sur les deux problèmes.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --fond: #F4F8FB; --surface: #FFFFFF; --surface-2: #EAF2F8; --encre: #14222E; --encre-2: #4B5A66; --encre-3: #7A8792;
+  --trait: #D3DDE6; --trait-fort: #AFC0CE; --bleu: #005E9E; --bleu-fonce: #0E3658; --bleu-clair: #B8E2FF;
+  --ambre: #F8B740; --ambre-encre: #8A5300; --ambre-fond: #FCEBCB; --vert: #2E7D32; --vert-fond: #E3F1E4;
+  --bandeau: #0E3658;
+  --police: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --police-titre: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --police-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fond: #0E1A24; --surface: #16262F; --surface-2: #1D3140; --encre: #E8EFF5; --encre-2: #B1BFCA; --encre-3: #7F8F9C;
+    --trait: #2A3D4C; --trait-fort: #3F576A; --bleu: #7CC4F0; --bleu-fonce: #B8E2FF; --bleu-clair: #1E3A50;
+    --ambre: #F8B740; --ambre-encre: #FFD27A; --ambre-fond: #3A2E14; --vert: #7BC67E; --vert-fond: #1C3A22;
+    --bandeau: #0A1F33;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #0E1A24; --surface: #16262F; --surface-2: #1D3140; --encre: #E8EFF5; --encre-2: #B1BFCA; --encre-3: #7F8F9C;
+  --trait: #2A3D4C; --trait-fort: #3F576A; --bleu: #7CC4F0; --bleu-fonce: #B8E2FF; --bleu-clair: #1E3A50;
+  --ambre: #F8B740; --ambre-encre: #FFD27A; --ambre-fond: #3A2E14; --vert: #7BC67E; --vert-fond: #1C3A22;
+  --bandeau: #0A1F33;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--fond); color: var(--encre); font: 16px/1.6 var(--police); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: var(--bleu); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.bandeau { background: var(--bandeau); color: #fff; }
+.bandeau .enveloppe { padding-block: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; }
+.bandeau a { color: var(--bleu-clair); text-decoration: none; }
+.bandeau a:hover { text-decoration: underline; }
+.enveloppe { max-width: 760px; margin: 0 auto; padding-inline: 16px; }
+main.enveloppe:has(.disposition > nav.sommaire) { max-width: 1100px; }
+.disposition:has(> nav.sommaire) { display: grid; grid-template-columns: minmax(0, 760px) 250px; gap: 36px; justify-content: center; align-items: start; }
+nav.sommaire { position: sticky; top: 18px; font-size: .88rem; }
+nav.sommaire h2 { font-family: var(--police-mono); font-size: .76rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); margin: 0 0 8px; }
+nav.sommaire ol { list-style: none; margin: 0; padding: 0; }
+nav.sommaire a { display: block; padding: 3px 0 3px 10px; border-left: 2px solid var(--trait); color: var(--encre-2); text-decoration: none; }
+nav.sommaire a:hover { color: var(--bleu); border-left-color: var(--bleu); }
+@media (max-width: 1020px) {
+  main.enveloppe:has(.disposition > nav.sommaire) { max-width: 760px; }
+  .disposition:has(> nav.sommaire) { display: block; }
+  nav.sommaire { position: static; margin: 0 0 24px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; }
+  nav.sommaire a { border-left: 0; padding-left: 0; }
+}
+article.texte { padding-block: 28px 56px; }
+article.texte > header { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--trait); }
+article.texte > header .sur { font-family: var(--police-mono); font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--encre-3); display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; }
+h1, h2, h3, h4 { font-family: var(--police-titre); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); margin: 0 0 10px; }
+h2 { font-size: 1.4rem; margin: 2em 0 .6em; }
+h3 { font-size: 1.12rem; margin: 1.6em 0 .5em; }
+.resume { color: var(--encre-2); font-size: 1.05rem; margin: 0; max-width: 62ch; }
+aside.mp-note { background: var(--surface-2); border: 1px solid var(--trait); border-left: 4px solid var(--ambre); border-radius: 10px; padding: 10px 16px; margin: 0 0 24px; font-size: .94rem; }
+aside.mp-note p { margin: 0 0 4px; }
+aside.mp-note ul { margin: 0; }
+p, li { max-width: 68ch; }
+ul, ol { padding-left: 1.3em; }
+li + li { margin-top: .25em; }
+code { font-family: var(--police-mono); font-size: .88em; background: var(--surface-2); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--surface-2); border: 1px solid var(--trait); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: .84rem; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.2em 0; padding: 10px 14px; border-left: 3px solid var(--ambre); background: var(--ambre-fond); border-radius: 0 8px 8px 0; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { border-bottom: 1px solid var(--trait); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { font-family: var(--police-mono); font-weight: 500; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--encre-3); }
+img { max-width: 100%; height: auto; border-radius: 8px; }
+hr { border: 0; border-top: 1px solid var(--trait); margin: 2em 0; }
+.telecharger-nb { margin: 0 0 24px; padding: 10px 14px; border: 1px solid var(--trait); border-radius: 8px; font-size: .92rem; color: var(--encre-2); }
+.telecharger-nb a { font-weight: 600; }
+.sources { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--trait); font-size: .9rem; color: var(--encre-2); }
+.sources h2 { font-size: 1rem; margin: 0 0 8px; }
+.sources ol { padding-left: 1.2em; }
+footer .enveloppe { padding-block: 18px 36px; color: var(--encre-3); font-size: .82rem; border-top: 1px solid var(--trait); }
+@media print { .bandeau, footer { display: none; } body { font-size: 12px; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<div class="bandeau"><div class="enveloppe"><a href="../index.html#parcours">← Retour au parcours</a><span>Parcours ES 2026 · texte pédagogique</span></div></div>
+<main class="enveloppe">
+<div class="disposition">
+<article class="texte">
+  <header>
+    <div class="sur"><span>avancé</span> · <span>≈ 30 min</span> · <span>Optimisation, Prix et marchés, Modélisation</span></div>
+    <h1>Ce que démontrent les conditions de KKT</h1>
+    <p class="resume">Le cours affirme deux choses sans les démontrer. En exploitation, le prix est le coût de la dernière centrale appelée. En planification, la rente d'une centrale paie exactement son investissement. Les conditions d'optimalité de Karush, Kuhn et Tucker (KKT) les démontrent en quelques lignes, sur les deux problèmes.</p>
+  </header>
+  <p>Cette page n'est pas nécessaire pour les mini-projets. Elle donne la démonstration de deux résultats que le cours utilise : le prix est le coût de la dernière centrale appelée, et la rente d'une centrale paie son investissement. Elle reprend les planches de 2025, que le cours ne présente plus. Les notations sont celles du bloc A : πₜ le prix de l'heure t, cᵢ le coût variable de la centrale i, x̄ᵢ sa capacité, μᵢₜ la duale de sa capacité, βᵢ son coût annualisé. Le texte <a href="prix-dual.html">Le prix est une duale</a> écrit λ pour le prix.</p>
+<h2 id="1-lidee-en-une-image">1. L'idée en une image</h2>
+<p>Prenons un programme linéaire général et son lagrangien. On retranche à l'objectif chaque contrainte, multipliée par un multiplicateur positif.</p>
+<pre><code class="language-text">min  c · x     sous   A x ≥ b,   x ≥ 0
+
+L(π, x) = c · x − π · (A x − b),     π ≥ 0
+</code></pre>
+<p>Pour un programme linéaire, chercher le minimum en x du maximum en π revient à chercher le maximum en π du minimum en x : c'est la dualité forte. Au couple optimal (x*, π*), chaque contrainte et chaque variable obéit à une règle du type « l'un ou l'autre » :</p>
+<pre><code class="language-text">pour chaque contrainte j :   (A x*)ⱼ = bⱼ          ou   π*ⱼ = 0
+pour chaque variable i   :   cᵢ − (Aᵀ π*)ᵢ = 0     ou   x*ᵢ = 0
+                             et toujours  cᵢ − (Aᵀ π*)ᵢ ≥ 0
+</code></pre>
+<figure style="margin:1.4em 0">
+<img src="img/kkt-croquis.jpg" alt="Deux croquis à main levée. À gauche, une parabole dont le minimum tombe dans la zone hachurée interdite : l'optimum est sur le bord, en x = 0. À droite, le minimum est dans la zone permise : la pente y est nulle." style="width:100%;height:auto;border-radius:8px;border:1px solid var(--trait)">
+<figcaption style="font-size:.9rem;color:var(--encre-2);margin-top:6px">Les deux cas d'une contrainte x ≥ 0 (la zone hachurée est interdite). À gauche, le minimum sans contrainte serait interdit : l'optimum est sur le bord, x = 0, et la pente n'y est pas nulle ; le multiplicateur compense cette pente. À droite, le minimum est permis : la pente est nulle (∇f = 0), la contrainte ne joue pas et son multiplicateur est nul. Croquis des planches du cours.</figcaption>
+</figure>
+
+<p>Tout le reste de la page applique cette règle. Une contrainte qui ne mord pas a un multiplicateur nul. Un multiplicateur non nul dit que la contrainte mord, et il dit de combien l'objectif baisserait si on la desserrait d'une unité.</p>
+<h2 id="2-en-exploitation-le-prix-est-le-cout-de-la-derniere-appelee">2. En exploitation : le prix est le coût de la dernière appelée</h2>
+<p>Le parc est donné. À chaque heure t, il faut servir la demande Dₜ au moindre coût.</p>
+<pre><code class="language-text">min  Σᵢ cᵢ xᵢₜ
+sous Σᵢ xᵢₜ ≥ Dₜ          équilibre, multiplicateur πₜ ≥ 0
+     xᵢₜ ≤ x̄ᵢ             capacité, multiplicateur μᵢₜ ≥ 0
+     xᵢₜ ≥ 0
+
+L = Σᵢ cᵢ xᵢₜ − πₜ (Σᵢ xᵢₜ − Dₜ) + Σᵢ μᵢₜ (xᵢₜ − x̄ᵢ)
+</code></pre>
+<p>La règle du § 1 donne trois conditions :</p>
+<pre><code class="language-text">(1) capacité   :  xᵢₜ = x̄ᵢ             ou   μᵢₜ = 0
+(2) production :  cᵢ − πₜ + μᵢₜ = 0     ou   xᵢₜ = 0
+                  et toujours  cᵢ − πₜ + μᵢₜ ≥ 0
+(3) équilibre  :  Σᵢ xᵢₜ = Dₜ           ou   πₜ = 0
+</code></pre>
+<p>On les lit comme un arbre. La condition (1) sépare les centrales saturées des autres. Pour les autres, μᵢₜ = 0, et la condition (2) sépare celles qui produisent de celles qui restent à l'arrêt.</p>
+<figure style="margin:1.4em 0">
+<svg viewBox="0 0 720 306" role="img" aria-label="Arbre des trois états d'une centrale. Si μ = 0 et la centrale produit, le prix égale son coût : elle est la dernière appelée (A). Si μ = 0 et elle ne produit pas, son coût dépasse le prix (B). Si elle tourne à sa capacité, μ = π − c : elle est saturée et touche une rente (C)." style="width:100%;max-width:720px;height:auto;font-family:var(--police)">
+<g style="stroke:var(--encre-2);stroke-width:1.6;fill:none"><line x1="420" y1="14" x2="250" y2="118"/><line x1="250" y1="118" x2="110" y2="208"/><line x1="250" y1="118" x2="380" y2="208"/><line x1="420" y1="14" x2="620" y2="208"/></g>
+<g style="fill:var(--encre);font-size:17px"><text x="326" y="58" text-anchor="end">μᵢₜ = 0</text><text x="534" y="100">xᵢₜ = x̄ᵢ</text><text x="168" y="162" text-anchor="end">πₜ = cᵢ</text><text x="330" y="162">xᵢₜ = 0</text></g>
+<g style="fill:var(--bleu);font-size:19px;font-weight:700" text-anchor="middle"><text x="110" y="234">A</text><text x="380" y="234">B</text><text x="620" y="234">C</text></g>
+<g style="fill:var(--encre);font-size:15px;font-weight:600" text-anchor="middle"><text x="110" y="257">dernière appelée</text><text x="380" y="257">non appelée</text><text x="620" y="257">saturée</text></g>
+<g style="fill:var(--encre-2);font-size:14px" text-anchor="middle"><text x="110" y="278">elle fait le prix</text><text x="110" y="297">πₜ = cᵢ, μᵢₜ = 0</text><text x="380" y="278">trop chère</text><text x="380" y="297">cᵢ ≥ πₜ, μᵢₜ = 0</text><text x="620" y="278">elle touche une rente</text><text x="620" y="297">μᵢₜ = πₜ − cᵢ ≥ 0</text></g>
+</svg>
+<figcaption style="font-size:.9rem;color:var(--encre-2);margin-top:6px">Les trois états d'une centrale à une heure donnée, lus sur les conditions (1) et (2). Arbre des planches du cours, notations du bloc A.</figcaption>
+</figure>
+
+<p>Ce que cela démontre :</p>
+<ul>
+<li><strong>Un seul prix par heure, celui de la dernière appelée.</strong> Toutes les centrales voient le même πₜ. Si une centrale produit sans être saturée (branche A), le prix vaut son coût. Les centrales moins chères tournent à fond (branche C), les plus chères restent à l'arrêt (branche B). L'ordre de mérite n'est plus une règle qu'on pose : c'est une conséquence de l'optimum.</li>
+<li><strong>Le prix est le coût d'un MWh de plus.</strong> Un multiplicateur mesure ce que coûte une unité de plus sur sa contrainte. Si la demande Dₜ augmente d'un MWh, le coût optimal augmente de πₜ.</li>
+<li><strong>Une centrale saturée touche μᵢₜ = πₜ − cᵢ par MW.</strong> C'est sa rente inframarginale à cette heure. C'est aussi ce que rapporterait un MW de capacité de plus.</li>
+<li><strong>L'argent se boucle.</strong> Au point optimal, le lagrangien vaut le coût optimal, et on peut le réécrire avec les multiplicateurs seuls : Σᵢ cᵢ xᵢₜ = πₜ Dₜ − Σᵢ μᵢₜ x̄ᵢ. Ce que paient les consommateurs, πₜ Dₜ, égale le coût de production plus la rente des centrales saturées.</li>
+</ul>
+<p>Sur les trois centrales du texte <a href="prix-dual.html">Le prix est une duale</a> (base 10 GW à 15 €/MWh, semi-base 5 GW à 60, pointe 5 GW à 120), à l'heure 2 la demande vaut 13 GW. La semi-base est en A, le prix vaut 60 €/MWh. La base est en C et touche 60 − 15 = 45 €/MWh par MW. La pointe est en B, car 120 ≥ 60. Sur les trois heures, les consommateurs paient 3 060 000 €. C'est bien 1 260 000 € de production plus 1 800 000 € de rente.</p>
+<p>Le délestage se traite comme une centrale de coût VoLL. Aux heures où l'on déleste, il est en A, et le prix vaut la VoLL : 3 000 €/MWh dans le <a href="premier-modele.html">premier modèle</a>.</p>
+<p>Un cas limite surprend souvent. Si la demande tombe pile sur la somme des capacités saturées, aucune centrale n'est en A. Prenons une demande de 10 GW exactement : la base est saturée et la semi-base est à l'arrêt. Les conditions disent seulement 15 ≤ πₜ ≤ 60, et tout prix de cet intervalle convient. Le solveur en rend un. Dans un modèle sans stock ni ligne, un prix qui tombe entre deux coûts variables vient souvent de là.</p>
+<h2 id="3-en-planification-la-rente-paie-linvestissement">3. En planification : la rente paie l'investissement</h2>
+<p>Le modèle choisit maintenant aussi les capacités x̄ᵢ. Un MW de la centrale i coûte βᵢ par an : le facteur de recouvrement du capital (CRF) fois l'investissement, plus les coûts fixes (voir <a href="cout-annualise.html">Le coût annualisé</a>).</p>
+<pre><code class="language-text">min  Σᵢ βᵢ x̄ᵢ + Σₜ Σᵢ cᵢ xᵢₜ
+sous les mêmes contraintes ; x̄ᵢ ≥ 0 est maintenant une variable
+
+L = Σᵢ βᵢ x̄ᵢ + Σₜ Σᵢ cᵢ xᵢₜ − Σₜ πₜ (Σᵢ xᵢₜ − Dₜ) + Σₜ Σᵢ μᵢₜ (xᵢₜ − x̄ᵢ)
+</code></pre>
+<p>Les conditions (1) à (3) restent vraies heure par heure, donc l'arbre aussi. La nouvelle variable x̄ᵢ apporte une quatrième condition :</p>
+<pre><code class="language-text">(4) capacité construite :  βᵢ − Σₜ μᵢₜ = 0     ou   x̄ᵢ = 0
+                           et toujours  βᵢ ≥ Σₜ μᵢₜ
+</code></pre>
+<figure style="margin:1.4em 0">
+<svg viewBox="0 0 720 380" role="img" aria-label="Le même arbre des trois états, complété : sur l'année, une centrale construite a une somme des duales de sa capacité égale à son coût annualisé β. La rente inframarginale paie l'investissement." style="width:100%;max-width:720px;height:auto;font-family:var(--police)">
+<g style="stroke:var(--encre-2);stroke-width:1.6;fill:none"><line x1="420" y1="14" x2="250" y2="118"/><line x1="250" y1="118" x2="110" y2="208"/><line x1="250" y1="118" x2="380" y2="208"/><line x1="420" y1="14" x2="620" y2="208"/></g>
+<g style="fill:var(--encre);font-size:17px"><text x="326" y="58" text-anchor="end">μᵢₜ = 0</text><text x="534" y="100">xᵢₜ = x̄ᵢ</text><text x="168" y="162" text-anchor="end">πₜ = cᵢ</text><text x="330" y="162">xᵢₜ = 0</text></g>
+<g style="fill:var(--bleu);font-size:19px;font-weight:700" text-anchor="middle"><text x="110" y="234">A</text><text x="380" y="234">B</text><text x="620" y="234">C</text></g>
+<g style="fill:var(--encre);font-size:15px;font-weight:600" text-anchor="middle"><text x="110" y="257">dernière appelée</text><text x="380" y="257">non appelée</text><text x="620" y="257">saturée</text></g>
+<g style="fill:var(--encre-2);font-size:14px" text-anchor="middle"><text x="110" y="278">πₜ = cᵢ, μᵢₜ = 0</text><text x="380" y="278">cᵢ ≥ πₜ, μᵢₜ = 0</text><text x="620" y="278">μᵢₜ = πₜ − cᵢ ≥ 0</text></g>
+<rect x="60" y="300" width="600" height="68" rx="10" style="fill:var(--ambre-fond);stroke:var(--ambre);stroke-width:1.5"/>
+<g text-anchor="middle"><text x="360" y="328" style="fill:var(--ambre-encre);font-size:17px;font-weight:700">sur l'année :  βᵢ = Σₜ μᵢₜ = Σ (πₜ − cᵢ) sur les heures où i est saturée</text><text x="360" y="354" style="fill:var(--encre);font-size:15px">la rente inframarginale paie l'investissement</text></g>
+</svg>
+<figcaption style="font-size:.9rem;color:var(--encre-2);margin-top:6px">En planification, l'arbre vaut à chaque heure, et la condition (4) somme la branche C sur l'année. Arbre des planches du cours, notations du bloc A.</figcaption>
+</figure>
+
+<p>Ce que cela démontre :</p>
+<ul>
+<li><strong>Une centrale construite gagne exactement son coût annualisé.</strong> Si x̄ᵢ &gt; 0, la somme sur l'année de ses μᵢₜ vaut βᵢ. Or μᵢₜ vaut πₜ − cᵢ aux heures où elle est saturée, et zéro aux autres. Sa rente inframarginale sur l'année paie donc exactement son investissement : son profit est nul, ni plus ni moins.</li>
+<li><strong>Une technologie absente ne se paierait pas.</strong> Si x̄ᵢ = 0, la condition dit Σₜ μᵢₜ ≤ βᵢ : le revenu qu'elle capterait aux prix du modèle ne couvre pas son coût annualisé. C'est le test que fait un modèle de planification pour chaque technologie candidate.</li>
+<li><strong>La pointe se paie avec les heures de rareté.</strong> La centrale la plus chère n'a de rente que si le prix dépasse son coût, c'est-à-dire aux heures où l'on déleste et où le prix vaut la VoLL. Il faut donc βₚ = (VoLL − cₚ) × H, où H est le nombre d'heures de délestage par an. À l'optimum, H = βₚ / (VoLL − cₚ).</li>
+<li><strong>Les consommateurs paient exactement le coût complet.</strong> Avec la condition (4), les termes en x̄ᵢ disparaissent du lagrangien, et la dualité forte donne Σₜ πₜ Dₜ = Σₜ Σᵢ cᵢ xᵢₜ + Σᵢ βᵢ x̄ᵢ. Payés au prix marginal heure par heure, les consommateurs paient le coût variable et l'investissement du parc optimal, délestage compris.</li>
+</ul>
+<p>L'exemple du bloc A en chiffres. La base coûte 100 €/kW/an et 20 €/MWh, la pointe 40 €/kW/an et 150 €/MWh, et le délestage 3 000 €/MWh. La pointe doit gagner 40 000 €/MW/an à 3 000 − 150 = 2 850 €/MWh : il faut 14,0 heures de délestage par an. La base gagne 130 €/MWh pendant les 447,5 heures où la pointe fixe le prix, soit 58 200 €. Elle gagne 2 980 €/MWh pendant les 14,0 heures de délestage, soit 41 800 €. Le total fait 100 000 €/MW/an, son coût annualisé. La pointe tourne 447,5 + 14,0 = 461,5 heures : c'est l'heure de bascule de la méthode graphique de Boiteux (60 000 / 130).</p>
+<p>La même égalité se vérifie dans pommes. Dans le futur A du mini-projet 2, la somme des duales de la capacité de la turbine sur trois années météo vaut 27 927 + 76 587 + 59 580 = 164 094 €/MW. C'est 3 × 54 698 €/MW, trois fois son coût annualisé.</p>
+<h2 id="4-ce-que-la-demonstration-suppose">4. Ce que la démonstration suppose</h2>
+<ul>
+<li><strong>Un problème linéaire, ou au moins convexe.</strong> Les coûts sont proportionnels et les capacités continues. Avec un minimum technique, un coût de démarrage ou des tailles d'unités entières, il faut des variables binaires, et les conditions KKT ne valent plus. Le prix marginal ne couvre alors plus forcément les coûts. Le deck « Ce que le modèle voit et ne voit pas » (bloc B) montre ce que ces rigidités changent à la forme des prix.</li>
+<li><strong>Un planificateur unique qui connaît l'avenir.</strong> C'est un optimum, pas un marché. Le résultat dit qu'un marché parfait retrouverait cet optimum : concurrence parfaite, prévision parfaite, prix libres de monter jusqu'à la VoLL.</li>
+<li><strong>Des prix qui montent jusqu'à la VoLL.</strong> Si le prix est plafonné sous la VoLL, les heures de rareté rapportent moins, et la pointe ne se paie plus. C'est le <em>missing money</em>, au chapitre 3 du deck « Marché ».</li>
+</ul>
+<p>La règle vaut pour toutes les contraintes d'un modèle. Un budget d'énergie, une ligne, un plafond d'émissions ou un objectif de capacité ont chacun leur multiplicateur, et il se lit de la même façon : ce que vaudrait une unité de plus. C'est le tableau d'ouverture du bloc A.</p>
+<h2 id="vous-lavez-compris-quand">Vous l'avez compris quand…</h2>
+<ul>
+<li>Vous placez chaque centrale des trois heures dans la branche A, B ou C, et vous retrouvez les prix 15, 60 et 120 €/MWh.</li>
+<li>Vous expliquez, sans calcul, pourquoi une demande de 10 GW exactement laisse le prix quelque part entre 15 et 60 €/MWh.</li>
+<li>Vous retrouvez les 14 heures de délestage par an qui paient une pointe à 40 €/kW/an quand la VoLL vaut 3 000 €/MWh.</li>
+<li>Vous expliquez pourquoi, à l'optimum de long terme, les consommateurs paient exactement le coût complet du parc.</li>
+</ul>
+<h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
+<ul>
+<li>L'exemple à trois centrales, résolu à la main, en programme linéaire puis dans pommes_craft : <a href="../textes/prix-dual.html">Le prix est une duale : trois centrales à la main, en LP, puis dans pommes_craft</a>.</li>
+<li>Du coût d'investissement au coût annualisé βᵢ : <a href="../textes/cout-annualise.html">Du coût d'investissement à l'annuité : CRF, €/kW/an, LCOE et ses limites</a>.</li>
+<li>Les planches de 2025 dont viennent le croquis et les arbres (non publiques) : <span title="planches-kkt-dualite-prix">KKT, dualité de Lagrange et prix de marché : exploitation, planification, prix locaux, nodal vs zonal (remis en cours)</span>.</li>
+<li>Tester son intuition sur le sens de chaque duale (prix, capacité, stock, ligne, CO₂, objectif) : <a href="https://www.robingirard.eu/assets/revise/es/v1.0/index.html#/skill/opt-duales-sens" target="_blank" rel="noopener">Quiz Révise — interpréter une duale (prix, capacité, stock, ligne, CO₂, objectif)</a>.</li>
+</ul>
+  <section class="sources"><h2>Sources</h2><ol><li>Planches « Intro_Optimisation » du cours (R. Girard, 2025), diapositives « Karush-Kuhn-Tucker conditions » et « Lagrange duality on operation / on planning – with KKT » ; croquis et arbres repris ici</li><li><a href="https://web.stanford.edu/~boyd/cvxbook/" target="_blank" rel="noopener">S. Boyd et L. Vandenberghe, Convex Optimization, Cambridge University Press, 2004, chapitre 5 (dualité, conditions KKT), texte intégral en ligne</a></li><li><a href="https://www.robingirard.eu/assets/parcours-es/latest/textes/prix-dual.html" target="_blank" rel="noopener">Parcours, « Le prix est une duale » (l'exemple à trois centrales et sa vérification dans pommes_craft)</a></li><li><a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes_studies/pommes-case-studies" target="_blank" rel="noopener">Mini-projet 2, futur A, README de 02_resoudre (dépôt des cas) ; la somme des duales de la capacité de la turbine</a></li></ol></section>
+</article>
+
+</div>
+</main>
+<footer><div class="enveloppe">Parcours ES 2026 · Robin Girard, MINES Paris – PSL (PERSEE) · texte rédigé avec l'aide de Claude et relu, mais il y a toujours des choses à améliorer : me signaler une erreur, suggérer un cas d'étude ou une amélioration d'ergonomie est une contribution utile (robin.girard@minesparis.psl.eu). Contenu CC BY 4.0.</div></footer>
+</body>
+</html>

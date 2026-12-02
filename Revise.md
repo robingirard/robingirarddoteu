@@ -28,7 +28,7 @@ parce qu'il n'y a pas de raison de le garder.</small>
 
 Quiz du cours « système électrique » de MINES Paris : lire un prix de l'électricité, lire un programme linéaire et ses duales, éviter les pièges de pommes, calculer un coût annualisé et un LCOE ; puis la demande, la variabilité et les flexibilités, les marchés, les réseaux, les scénarios, et la décarbonation de l'industrie, de l'hydrogène, du bâtiment et du transport. Répétition espacée, progression par compétences.
 
-12 unités, 24 compétences, **401 exercices** dont 24 exercices complets guidés.
+12 unités, 25 compétences, **414 exercices** dont 25 exercices complets guidés.
 
 Chaque mauvaise réponse porte sa propre explication : l'application dit *pourquoi*
 ce n'était pas ça, pas seulement que ce n'était pas ça.
@@ -93,4 +93,4 @@ simplement la provenance. Aucun texte de manuel n'est redistribué : la construc
 ce qui part en ligne aux transcriptions de travail et échoue dès qu'une reprise littérale
 n'a pas été examinée.
 
-<small>Page mise à jour le 2026-11-27.</small>
+<small>Page mise à jour le 2026-12-02.</small>
