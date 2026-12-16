@@ -70,4 +70,4 @@ still opens against the model it was computed on.
  - [v2.1]({{site.url}}/assets/industrydecarbo/v2.1/index.html)
  - [v2.0]({{site.url}}/assets/industrydecarbo/v2.0/index.html)
 
-<small>Page updated 2026-10-10.</small>
+<small>Page updated 2026-12-16.</small>
