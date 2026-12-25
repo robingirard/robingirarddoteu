@@ -104,7 +104,7 @@ footer .enveloppe { padding-block: 18px 36px; color: var(--encre-3); font-size: 
     <h1>Les pièges connus de pommes et pommes_craft</h1>
     <p class="resume">Dix pièges de pommes 0.11.0, pommes_craft 0.6.0 et linopy 0.10.1, chacun avec son symptôme, sa cause, son remède et un extrait de code, vérifiés sur des modèles de 24 heures, et ce qui change quand on lit un code ou un résultat écrit en 0.9.</p>
   </header>
-  <p>Fiche pour l'environnement du cours (dépôt des cas) : pommes 0.11.0, pommes_craft 0.6.0, linopy 0.10.1, HiGHS (highspy 1.15.1), même venv que pommes-assistant 0.5.2. Chaque piège : symptôme, cause, remède, extrait ; chiffres vérifiés le 17/11/2026 sur des modèles de 24 heures. La dernière section dit ce qui change en lisant un code écrit en 0.9.</p>
+  <p>Fiche écrite pour l'environnement de la semaine du cours : pommes 0.11.0, pommes_craft 0.6.0, linopy 0.10.1, HiGHS (highspy 1.15.1), même venv que pommes-assistant 0.5.2. Chaque piège : symptôme, cause, remède, extrait ; chiffres vérifiés le 17/11/2026 sur des modèles de 24 heures. Le dépôt des cas est en pommes 0.12.0 depuis le 25/12/2026 : une section, à la fin, dit ce que cela change, et la suivante ce qui change en lisant un code écrit en 0.9.</p>
 <h2 id="1-sans-loadshedding-le-delestage-est-gratuit-et-illimite">1. Sans LoadShedding, le délestage est gratuit et illimité</h2>
 <p><strong>Symptôme.</strong> 100 MW de demande, une centrale à 50 €/MWh : coût total 0 €, production nulle, 2 400 MWh de délestage. Au prix du marché, HiGHS répond <code>unbounded</code>.</p>
 <p><strong>Cause.</strong> Défauts de pommes : <code>load_shedding_cost = 0.0</code>, <code>load_shedding_max_capacity = nan</code>. Le délestage existe sans borne ni coût, comme une production gratuite ; exporté à prix positif, il rend l'objectif non borné.</p>
@@ -188,6 +188,13 @@ model.solver_options = {&quot;log_to_console&quot;: True}        # ou : la conso
 model.run()
 </code></pre>
 <p><code>solve_with_extra_constraints</code> passe aussi par <code>solve_model</code> (<code>quiet=True</code> par défaut) ; <code>quiet=False</code> remet le journal à la console.</p>
+<h2 id="ce-que-change-pommes-0120">Ce que change pommes 0.12.0</h2>
+<p>Le dépôt des cas est passé à pommes 0.12.0 le 25/12/2026. Les dix pièges restent vrais (1 à 4 et 6 refaits en 0.12.0 fin décembre 2026). Trois choses changent :</p>
+<ul>
+<li>Lien avec un coût d'investissement et sans <code>finance_rate</code> : 0.11.0 le construisait gratuitement ; 0.12.0 refuse le modèle et nomme le taux manquant. Donner <code>finance_rate</code>, 0 si l'on ne veut pas d'intérêt.</li>
+<li>Coût du CO₂ : 0.11.0 l'empêchait de devenir négatif, dans chaque zone et chaque année ; 0.12.0 ne le fait plus. Une zone aux émissions nettes négatives (captage dans l'air, biomasse avec captage) touche alors la taxe. Si la capacité du captage n'est pas plafonnée, HiGHS peut répondre <code>unbounded</code> : donner un <code>power_capacity_investment_max</code>. Pour garder l'ancien plancher, passer par le crochet <a href="../textes/txt-crochet-avant-solve.html">Ajouter une contrainte avant le solve : le contrat d'un crochet (solve_with_extra_constraints)</a> : <code>solve_with_extra_constraints(model, lambda lp, p: lp.variables["operation_carbon_costs"].update(lower=0))</code>.</li>
+<li>Contraintes <code>planning_*_costs_def</code> : écrites une seule fois, et non plus une fois par année d'investissement. Le problème a moins de lignes, le coût ne change pas ; un crochet qui y sélectionnait <code>year_inv</code> est à reprendre.</li>
+</ul>
 <h2 id="lire-un-code-ou-un-resultat-ecrit-en-09">Lire un code ou un résultat écrit en 0.9</h2>
 <p>Un carnet de l'archive 2025 ou un chiffre d'un texte antérieur au 17/11/2026 a pu être écrit en pommes 0.9.0 et pommes_craft 0.5.1. Ce qui ne se lit plus pareil :</p>
 <ul>
@@ -210,7 +217,7 @@ model.run()
 <li>Le gabarit d'un cas et ses pièges relevés <a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes_studies/pommes-case-studies/-/tree/main/_gabarit" target="_blank" rel="noopener">Le gabarit d'un cas (_gabarit/) : écrire son propre cas POMMES</a>.</li>
 <li>Pré-analyse d'un jeu de données <a href="https://pages.persee.minesparis.psl.eu/energy-alternatives/pommes/methodology/pre_analysis.html" target="_blank" rel="noopener">Pré-analyse d'un jeu de données : pourquoi un modèle est infaisable</a>.</li>
 <li>Dataset description : valeurs par défaut <a href="https://pages.persee.minesparis.psl.eu/energy-alternatives/pommes/methodology/dataset_description.html" target="_blank" rel="noopener">Dataset description : la table de tous les paramètres (défaut, dimensions, type)</a>.</li>
-<li>CHANGELOG de pommes, 0.9 à 0.11 <a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes/-/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG de pommes : ce qui a changé entre 0.9 et 0.11</a>.</li>
+<li>CHANGELOG de pommes, 0.9 à 0.12 <a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes/-/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG de pommes : ce qui a changé entre 0.9 et 0.12</a>.</li>
 </ul>
   <section class="sources"><h2>Sources</h2><ol><li><a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes_studies/pommes-case-studies" target="_blank" rel="noopener">Dépôt pommes-case-studies (README, _gabarit/README.md, docs/S1_rapport.md, pommes_cases/blocks.py, solve.py, systeme_fr.py)</a></li><li><a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes/-/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG de pommes (0.6.0 à 0.11.0)</a></li><li><a href="https://pages.persee.minesparis.psl.eu/energy-alternatives/pommes/methodology/dataset_description.html" target="_blank" rel="noopener">Doc pommes, Dataset description (valeurs par défaut)</a></li><li><a href="https://pages.persee.minesparis.psl.eu/energy-alternatives/pommes/methodology/nomenclature.html" target="_blank" rel="noopener">Doc pommes, Nomenclature (unités)</a></li><li><a href="https://pages.persee.minesparis.psl.eu/energy-alternatives/pommes/methodology/pre_analysis.html" target="_blank" rel="noopener">Doc pommes, Pre-analysis</a></li></ol></section>
 </article>

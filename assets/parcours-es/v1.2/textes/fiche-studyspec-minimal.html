@@ -104,22 +104,22 @@ footer .enveloppe { padding-block: 18px 36px; color: var(--encre-3); font-size: 
     <h1>StudySpec en une page</h1>
     <p class="resume">Décrire une étude pommes dans un fichier .study.yaml où chaque nombre porte sa source, la valider, l'esquisser en quelques secondes, le tout dans le venv des cas, qui porte aussi pommes-assistant.</p>
   </header>
-  <p>Un StudySpec est un fichier <code>.study.yaml</code> qui décrit une étude pommes entière : coordonnées, composants, question posée. Sa règle unique : aucun nombre sans source. pommes-assistant le lit, le valide, l'esquisse et le compile en étude pommes ordinaire. Cette fiche montre un fichier complet de 73 lignes, ce que <code>validate</code> en dit, et ce que <code>sketch</code> en tire. Sorties obtenues le 18/11/2026 dans le venv des cas : pommes-assistant 0.5.0, pommes 0.11.0, pommes_craft 0.6.0, linopy 0.10.1, HiGHS 1.15.1.</p>
+  <p>Un StudySpec est un fichier <code>.study.yaml</code> qui décrit une étude pommes entière : coordonnées, composants, question posée. Sa règle unique : aucun nombre sans source. pommes-assistant le lit, le valide, l'esquisse et le compile en étude pommes ordinaire. Cette fiche montre un fichier complet de 73 lignes, ce que <code>validate</code> en dit, et ce que <code>sketch</code> en tire. Sorties obtenues le 18/11/2026 dans le venv des cas : pommes-assistant 0.5.0, pommes 0.11.0, pommes_craft 0.6.0, linopy 0.10.1, HiGHS 1.15.1 ; <code>validate</code>, <code>sketch</code> L0 et <code>estimate</code> refaits le 25/12/2026 avec pommes-assistant 0.5.5 et pommes 0.12.0 : mêmes nombres.</p>
 <h2 id="1-un-seul-venv-celui-des-cas">1. Un seul venv, celui des cas</h2>
-<p>pommes-assistant 0.5.0 demande Python 3.12 au moins et n'a pas de venv à lui : le <code>requirements.txt</code> du dépôt des cas épingle pommes 0.11.0, pommes_craft 0.6.0, linopy 0.10.1, highspy 1.15.1 et <code>pommes-assistant[all]==0.5.0</code> <a href="../textes/installer.html">Installer et vérifier en dix minutes : venv du dépôt des cas, test de contrôle, dépannage</a>. Le venv des cas sert donc aux notebooks et à l'assistant, avec le même pommes.</p>
+<p>pommes-assistant demande Python 3.12 au moins et n'a pas de venv à lui : le <code>requirements.txt</code> du dépôt des cas épingle pommes 0.12.0, pommes_craft 0.6.0, linopy 0.10.1, highspy 1.15.1 et <code>pommes-assistant[all]==0.5.5</code> <a href="../textes/installer.html">Installer et vérifier en dix minutes : venv du dépôt des cas, test de contrôle, dépannage</a>. Le venv des cas sert donc aux notebooks et à l'assistant, avec le même pommes.</p>
 <pre><code class="language-bash">python3.12 --version                                  # 3.12 ou plus, sinon rien ne marche
 source .venv/bin/activate                             # le venv du dépôt pommes-case-studies
-pip show pommes-assistant | head -2                   # Version: 0.5.0
+pip show pommes-assistant | head -2                   # Version: 0.5.5
 pommes-assistant --help                               # 19 sous-commandes
 </code></pre>
 <p>Sans <code>[all]</code>, seul le cœur est installé : lire et valider un StudySpec, sans résoudre.</p>
 <h2 id="2-le-fichier-une-batterie-face-au-prix-horaire-de-2035">2. Le fichier : une batterie face au prix horaire de 2035</h2>
-<p>Une zone, une demande plate de 1 GW, le réseau au prix horaire français 2035 du jeu etage1-tyndp2026 (téléchargé par le catalogue, 1,7 Mo), une batterie aux coûts du cas A <a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes_studies/pommes-case-studies/-/tree/main/A_batteries" target="_blank" rel="noopener">Cas A — Batteries : que rapporte l'arbitrage au n-ième GW ?</a>. Une personne nommée, Camille Martin, prend les décisions sans source écrite. La ligne <code>versions</code> choisit le schéma de paramètres contre lequel les noms sont contrôlés : pommes-assistant 0.5.0 embarque <code>pommes-0.11.0.json</code> (144 paramètres, relevé avec pommes_craft 0.6.0), et <code>versions: {pommes: 0.11.0, pommes_craft: 0.6.0}</code> correspond ici exactement au pommes du venv, sans retomber sur un schéma plus ancien comme le faisait l'assistant 0.4.0.</p>
+<p>Une zone, une demande plate de 1 GW, le réseau au prix horaire français 2035 du jeu etage1-tyndp2026 (téléchargé par le catalogue, 1,7 Mo), une batterie aux coûts du cas A <a href="https://git.persee.minesparis.psl.eu/energy-alternatives/pommes_studies/pommes-case-studies/-/tree/main/A_batteries" target="_blank" rel="noopener">Cas A — Batteries : que rapporte l'arbitrage au n-ième GW ?</a>. Une personne nommée, Camille Martin, prend les décisions sans source écrite. La ligne <code>versions</code> choisit le schéma de paramètres contre lequel les noms sont contrôlés : pommes-assistant 0.5.5 embarque <code>pommes-0.12.0.json</code> (147 paramètres, relevé avec pommes_craft 0.6.0), et <code>versions: {pommes: 0.12.0, pommes_craft: 0.6.0}</code> correspond ici exactement au pommes du venv, sans retomber sur un schéma plus ancien comme le faisait l'assistant 0.4.0.</p>
 <pre><code class="language-yaml"># Batterie en France face au prix horaire de 2035. Chaque nombre porte sa source.
 studyspec: '0.2'
 name: batterie_fr_2035
 title: Une batterie est-elle rentable face au prix horaire français de 2035 ?
-versions: {pommes: 0.11.0, pommes_craft: 0.6.0}
+versions: {pommes: 0.12.0, pommes_craft: 0.6.0}
 references:
   CAS_A:
     title: &quot;Cas A du dépôt pommes-case-studies : A_batteries/hypotheses.yaml&quot;
@@ -233,7 +233,7 @@ Prix moyens (€/MWh) : electricity 35.1
 <li>Votre <code>.study.yaml</code> passe <code>pommes-assistant validate</code> avec 0 écart bloquant et <code>echo $?</code> affiche 0.</li>
 <li>Vous savez dire pourquoi <code>area: [FR]</code> n'a pas de source et pourquoi <code>year_op: [2035]</code> en a une.</li>
 <li><code>sketch</code> affiche le bandeau et vous avez noté la taille du modèle complet que donne <code>estimate</code>.</li>
-<li><code>pip list</code> dans le venv des cas montre pommes 0.11.0 et pommes-assistant 0.5.0.</li>
+<li><code>pip list</code> dans le venv des cas montre pommes 0.12.0 et pommes-assistant 0.5.5.</li>
 </ul>
 <h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
 <ul>

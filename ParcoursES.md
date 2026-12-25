@@ -18,10 +18,11 @@ Par **[Robin Girard]({{site.url}}/)**, MINES Paris — PSL (PERSEE). Contenu CC 
 ## Versions
 
 Chaque version mineure garde son lien permanent, pour qu'un lien donné à une promotion continue d'ouvrir
-la version sur laquelle elle a travaillé.
+la version sur laquelle elle a travaillé. Les pages v1.0 et v1.1 décrivent le dépôt des cas en pommes 0.11.0 ; il est
+en 0.12.0 depuis le 25/12/2026 : pour installer, suivez la version courante.
 
  - [v1.2]({{site.url}}/assets/parcours-es/v1.2/index.html)
  - [v1.1]({{site.url}}/assets/parcours-es/v1.1/index.html)
  - [v1.0]({{site.url}}/assets/parcours-es/v1.0/index.html)
 
-<small>Page mise à jour le 2026-12-04.</small>
+<small>Page mise à jour le 2026-12-25.</small>
